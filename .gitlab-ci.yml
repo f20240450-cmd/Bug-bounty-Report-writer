@@ -1,0 +1,25 @@
+image: python:3.11-slim
+
+stages:
+  - test
+  - deploy
+
+variables:
+  PIP_CACHE_DIR: "$CI_PROJECT_DIR/.cache/pip"
+
+cache:
+  paths:
+    - .cache/pip
+
+test:
+  stage: test
+  script:
+    - pip install -r requirements.txt
+    - python -c "import streamlit; import requests; print('All dependencies OK')"
+
+deploy:
+  stage: deploy
+  script:
+    - echo "App ready to deploy"
+  only:
+    - main
