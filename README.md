@@ -10,6 +10,7 @@ An AI-powered tool that converts plain English vulnerability descriptions into p
 - Choose from multiple free AI models via OpenRouter
 - Download as `.txt` or `.md`
 - Clean hacker-themed dark UI
+- 🌐 Multi-language support: **English, Hindi (हिंदी), Telugu (తెలుగు)**
 
 ## 🛠️ Tech Stack
 
@@ -21,7 +22,7 @@ An AI-powered tool that converts plain English vulnerability descriptions into p
 
 ### 1. Clone the repo
 ```bash
-git clone <your-gitlab-repo-url>
+git clone <your-repo-url>
 cd bug-bounty-writer
 ```
 
@@ -45,14 +46,23 @@ streamlit run app.py
 - Sign up at [openrouter.ai](https://openrouter.ai/keys)
 - Paste the key in the sidebar when the app loads
 
+## 🌐 Supported Languages
+
+| Language | Script |
+|---|---|
+| English | Latin |
+| Hindi | हिंदी |
+| Telugu | తెలుగు |
+
 ## 🤖 Free AI Models Available
 
 | Model | Provider |
 |---|---|
-| mistralai/mistral-7b-instruct:free | Mistral AI |
-| google/gemma-3-12b-it:free | Google |
-| meta-llama/llama-3.1-8b-instruct:free | Meta |
+| openrouter/free | Auto-picks best free model |
 | deepseek/deepseek-r1-0528:free | DeepSeek |
+| meta-llama/llama-3.3-70b-instruct:free | Meta |
+| nvidia/llama-3.1-nemotron-ultra-253b-v1:free | NVIDIA |
+| qwen/qwen3-235b-a22b:free | Qwen |
 
 ## 📋 Report Structure Generated
 
