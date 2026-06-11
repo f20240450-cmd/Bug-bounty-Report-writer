@@ -34,14 +34,115 @@ st.markdown("""
 </style>
 """, unsafe_allow_html=True)
 
-st.title("🐛 Bug Bounty Report Writer")
-st.markdown("*Describe a vulnerability in plain English — get a professional report instantly.*")
-st.divider()
+# ── Language strings ──────────────────────────────────────────────────────────
+LANGS = {
+    "English": {
+        "title": "🐛 Bug Bounty Report Writer",
+        "subtitle": "*Describe a vulnerability in plain English — get a professional report instantly.*",
+        "config": "⚙️ Configuration",
+        "api_label": "OpenRouter API Key",
+        "model_label": "AI Model",
+        "report_settings": "📋 Report Settings",
+        "platform_label": "Target Platform",
+        "severity_label": "Severity",
+        "vuln_label": "Vulnerability Type",
+        "tip": "💡 **Tip:** Be specific about the endpoint, parameter, or feature affected.",
+        "describe": "📝 Describe the Vulnerability",
+        "url_label": "Target URL / Endpoint",
+        "url_placeholder": "https://example.com/api/users",
+        "desc_label": "Vulnerability Description",
+        "desc_placeholder": "Describe what you found...",
+        "impact_label": "What is the Impact?",
+        "impact_placeholder": "E.g: An attacker can dump the entire users database...",
+        "steps_label": "Steps to Reproduce (optional)",
+        "steps_placeholder": "1. Go to ...\n2. Enter payload ...\n3. Observe ...",
+        "generate_btn": "🚀 Generate Report",
+        "generated": "📄 Generated Report",
+        "fill_info": "👈 Fill in the vulnerability details and click **Generate Report**",
+        "download_txt": "⬇️ Download as .txt",
+        "download_md": "⬇️ Download as .md",
+        "footer": "Bug Bounty Report Writer • Powered by OpenRouter AI",
+        "err_api": "⚠️ Please enter your OpenRouter API key in the sidebar.",
+        "err_desc": "⚠️ Please describe the vulnerability.",
+        "spinner": "Generating professional report...",
+        "err_model": "💡 Try switching to **openrouter/free** in the sidebar.",
+        "language_label": "🌐 Language",
+    },
+    "हिंदी (Hindi)": {
+        "title": "🐛 बग बाउंटी रिपोर्ट राइटर",
+        "subtitle": "*सरल भाषा में कमज़ोरी बताएं — तुरंत पेशेवर रिपोर्ट पाएं।*",
+        "config": "⚙️ कॉन्फ़िगरेशन",
+        "api_label": "OpenRouter API कुंजी",
+        "model_label": "AI मॉडल",
+        "report_settings": "📋 रिपोर्ट सेटिंग्स",
+        "platform_label": "लक्ष्य प्लेटफ़ॉर्म",
+        "severity_label": "गंभीरता",
+        "vuln_label": "कमज़ोरी का प्रकार",
+        "tip": "💡 **सुझाव:** endpoint, parameter या feature के बारे में स्पष्ट रहें।",
+        "describe": "📝 कमज़ोरी का विवरण दें",
+        "url_label": "लक्ष्य URL / Endpoint",
+        "url_placeholder": "https://example.com/api/users",
+        "desc_label": "कमज़ोरी का विवरण",
+        "desc_placeholder": "आपने क्या पाया...",
+        "impact_label": "प्रभाव क्या है?",
+        "impact_placeholder": "उदाहरण: हमलावर पूरा डेटाबेस निकाल सकता है...",
+        "steps_label": "पुनरुत्पादन के चरण (वैकल्पिक)",
+        "steps_placeholder": "1. यहाँ जाएं ...\n2. payload डालें ...\n3. देखें ...",
+        "generate_btn": "🚀 रिपोर्ट बनाएं",
+        "generated": "📄 बनाई गई रिपोर्ट",
+        "fill_info": "👈 विवरण भरें और **रिपोर्ट बनाएं** पर क्लिक करें",
+        "download_txt": "⬇️ .txt में डाउनलोड करें",
+        "download_md": "⬇️ .md में डाउनलोड करें",
+        "footer": "बग बाउंटी रिपोर्ट राइटर • OpenRouter AI द्वारा संचालित",
+        "err_api": "⚠️ कृपया sidebar में OpenRouter API कुंजी डालें।",
+        "err_desc": "⚠️ कृपया कमज़ोरी का विवरण दें।",
+        "spinner": "पेशेवर रिपोर्ट बनाई जा रही है...",
+        "err_model": "💡 sidebar में **openrouter/free** चुनें।",
+        "language_label": "🌐 भाषा",
+    },
+    "తెలుగు (Telugu)": {
+        "title": "🐛 బగ్ బౌంటీ రిపోర్ట్ రైటర్",
+        "subtitle": "*సాధారణ భాషలో దుర్బలత్వాన్ని వివరించండి — వెంటనే నిపుణమైన నివేదిక పొందండి.*",
+        "config": "⚙️ కాన్ఫిగరేషన్",
+        "api_label": "OpenRouter API కీ",
+        "model_label": "AI మోడల్",
+        "report_settings": "📋 రిపోర్ట్ సెట్టింగ్స్",
+        "platform_label": "లక్ష్య ప్లాట్‌ఫారమ్",
+        "severity_label": "తీవ్రత",
+        "vuln_label": "దుర్బలత్వం రకం",
+        "tip": "💡 **చిట్కా:** endpoint, parameter లేదా feature గురించి స్పష్టంగా చెప్పండి।",
+        "describe": "📝 దుర్బలత్వాన్ని వివరించండి",
+        "url_label": "లక్ష్య URL / Endpoint",
+        "url_placeholder": "https://example.com/api/users",
+        "desc_label": "దుర్బలత్వం వివరణ",
+        "desc_placeholder": "మీరు ఏమి కనుగొన్నారో వివరించండి...",
+        "impact_label": "ప్రభావం ఏమిటి?",
+        "impact_placeholder": "ఉదా: దాడి చేసే వ్యక్తి మొత్తం డేటాబేస్ తీసుకోవచ్చు...",
+        "steps_label": "పునరావృత చేయడానికి దశలు (ఐచ్ఛికం)",
+        "steps_placeholder": "1. ఇక్కడికి వెళ్ళండి ...\n2. payload నమోదు చేయండి ...\n3. గమనించండి ...",
+        "generate_btn": "🚀 రిపోర్ట్ రూపొందించండి",
+        "generated": "📄 రూపొందించిన రిపోర్ట్",
+        "fill_info": "👈 వివరాలు నమోదు చేసి **రిపోర్ట్ రూపొందించండి** క్లిక్ చేయండి",
+        "download_txt": "⬇️ .txt గా డౌన్‌లోడ్ చేయండి",
+        "download_md": "⬇️ .md గా డౌన్‌లోడ్ చేయండి",
+        "footer": "బగ్ బౌంటీ రిపోర్ట్ రైటర్ • OpenRouter AI ద్వారా నడపబడుతోంది",
+        "err_api": "⚠️ దయచేసి sidebar లో OpenRouter API కీ నమోదు చేయండి.",
+        "err_desc": "⚠️ దయచేసి దుర్బలత్వాన్ని వివరించండి.",
+        "spinner": "నిపుణమైన నివేదిక రూపొందిస్తోంది...",
+        "err_model": "💡 sidebar లో **openrouter/free** ఎంచుకోండి.",
+        "language_label": "🌐 భాష",
+    }
+}
 
+# ── Sidebar ───────────────────────────────────────────────────────────────────
 with st.sidebar:
-    st.header("⚙️ Configuration")
-    api_key = st.text_input("OpenRouter API Key", type="password", placeholder="sk-or-v1-...")
-    model = st.selectbox("AI Model", [
+    lang_choice = st.selectbox("🌐 Language / भाषा / భాష", list(LANGS.keys()))
+    t = LANGS[lang_choice]
+
+    st.markdown("---")
+    st.header(t["config"])
+    api_key = st.text_input(t["api_label"], type="password", placeholder="sk-or-v1-...")
+    model = st.selectbox(t["model_label"], [
         "openrouter/free",
         "deepseek/deepseek-r1-0528:free",
         "meta-llama/llama-3.3-70b-instruct:free",
@@ -51,14 +152,14 @@ with st.sidebar:
     st.markdown("[🔑 Get free API key](https://openrouter.ai/keys)", unsafe_allow_html=True)
     st.caption("💡 Use `openrouter/free` to auto-pick the best available free model.")
     st.markdown("---")
-    st.header("📋 Report Settings")
-    platform = st.selectbox("Target Platform", ["HackerOne", "Bugcrowd", "Intigriti", "Open Bug Bounty", "Custom"])
+    st.header(t["report_settings"])
+    platform = st.selectbox(t["platform_label"], ["HackerOne", "Bugcrowd", "Intigriti", "Open Bug Bounty", "Custom"])
     severity = st.select_slider(
-        "Severity",
+        t["severity_label"],
         options=["Informational", "Low", "Medium", "High", "Critical"],
         value="Medium"
     )
-    vuln_type = st.selectbox("Vulnerability Type", [
+    vuln_type = st.selectbox(t["vuln_label"], [
         "SQL Injection",
         "XSS (Cross-Site Scripting)",
         "CSRF",
@@ -71,40 +172,33 @@ with st.sidebar:
         "Other"
     ])
     st.markdown("---")
-    st.info("💡 **Tip:** Be specific about the endpoint, parameter, or feature affected.")
+    st.info(t["tip"])
+
+# ── Main UI ───────────────────────────────────────────────────────────────────
+st.title(t["title"])
+st.markdown(t["subtitle"])
+st.divider()
 
 col1, col2 = st.columns([1, 1], gap="large")
 
 with col1:
-    st.subheader("📝 Describe the Vulnerability")
-    target_url = st.text_input("Target URL / Endpoint", placeholder="https://example.com/api/users")
-    description = st.text_area(
-        "Vulnerability Description",
-        placeholder="Describe what you found. E.g:\n'The /api/user?id= parameter is vulnerable to SQL injection. By passing a single quote I get a database error exposing the MySQL version. I was able to dump the users table using UNION-based injection.'",
-        height=180
-    )
-    impact = st.text_area(
-        "What is the Impact?",
-        placeholder="E.g: An attacker can dump the entire users database including passwords, emails and personal data.",
-        height=100
-    )
-    steps = st.text_area(
-        "Steps to Reproduce (optional)",
-        placeholder="1. Go to ...\n2. Enter payload ...\n3. Observe ...",
-        height=120
-    )
-    generate_btn = st.button("🚀 Generate Report", use_container_width=True)
+    st.subheader(t["describe"])
+    target_url = st.text_input(t["url_label"], placeholder=t["url_placeholder"])
+    description = st.text_area(t["desc_label"], placeholder=t["desc_placeholder"], height=180)
+    impact = st.text_area(t["impact_label"], placeholder=t["impact_placeholder"], height=100)
+    steps = st.text_area(t["steps_label"], placeholder=t["steps_placeholder"], height=120)
+    generate_btn = st.button(t["generate_btn"], use_container_width=True)
 
 with col2:
-    st.subheader("📄 Generated Report")
+    st.subheader(t["generated"])
 
     if generate_btn:
         if not api_key:
-            st.error("⚠️ Please enter your OpenRouter API key in the sidebar.")
+            st.error(t["err_api"])
         elif not description:
-            st.error("⚠️ Please describe the vulnerability.")
+            st.error(t["err_desc"])
         else:
-            with st.spinner("Generating professional report..."):
+            with st.spinner(t["spinner"]):
                 try:
                     prompt = f"""You are an expert security researcher. Generate a professional bug bounty report based on the following details.
 
@@ -150,7 +244,7 @@ Format it professionally. Be technical but clear."""
 
                     if "error" in data:
                         st.error(f"❌ API Error: {data['error']['message']}")
-                        st.info("💡 Try switching to **openrouter/free** in the sidebar.")
+                        st.info(t["err_model"])
                     else:
                         report_text = data["choices"][0]["message"]["content"]
                         st.session_state["report"] = report_text
@@ -165,24 +259,24 @@ Format it professionally. Be technical but clear."""
         st.markdown("---")
         dcol1, dcol2 = st.columns(2)
         with dcol1:
-         st.download_button(
-            label="⬇️ Download as .txt",
-            data=report,
-            file_name=f"bug_report_{datetime.now().strftime('%Y%m%d_%H%M%S')}.txt",
-            mime="text/plain",
-            use_container_width=True
-        )
+            st.download_button(
+                label=t["download_txt"],
+                data=report,
+                file_name=f"bug_report_{datetime.now().strftime('%Y%m%d_%H%M%S')}.txt",
+                mime="text/plain",
+                use_container_width=True
+            )
         with dcol2:
-         report_md = f"# Bug Bounty Report\n\n**Platform:** {platform}  \n**Severity:** {severity}  \n**Type:** {vuln_type}  \n**Date:** {datetime.now().strftime('%Y-%m-%d')}\n\n---\n\n{report}"
-         st.download_button(
-            label="⬇️ Download as .md",
-            data=report_md,
-            file_name=f"bug_report_{datetime.now().strftime('%Y%m%d_%H%M%S')}.md",
-            mime="text/markdown",
-            use_container_width=True
-        )
+            report_md = f"# Bug Bounty Report\n\n**Platform:** {platform}  \n**Severity:** {severity}  \n**Type:** {vuln_type}  \n**Date:** {datetime.now().strftime('%Y-%m-%d')}\n\n---\n\n{report}"
+            st.download_button(
+                label=t["download_md"],
+                data=report_md,
+                file_name=f"bug_report_{datetime.now().strftime('%Y%m%d_%H%M%S')}.md",
+                mime="text/markdown",
+                use_container_width=True
+            )
     else:
-     st.info("👈 Fill in the vulnerability details and click **Generate Report**")
+        st.info(t["fill_info"])
 
 st.divider()
-st.markdown("<center><small>Bug Bounty Report Writer • Powered by OpenRouter AI</small></center>", unsafe_allow_html=True)
+st.markdown(f"<center><small>{t['footer']}</small></center>", unsafe_allow_html=True)
